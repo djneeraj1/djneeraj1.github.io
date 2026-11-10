@@ -1,89 +1,187 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moein Mohsenimofidi</title>
-  <meta name="description" content="Moein Mohsenimofidi, doctoral researcher in Prof. Sebastian Baltes' software engineering group at Heidelberg University. Research on AI coding agents and context files.">
-  <link rel="alternate" type="text/markdown" href="llms.txt" title="Plain-text version for AI agents">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d1117'/><text x='6' y='22' font-family='monospace' font-size='16' fill='%237ee787'>&gt;_</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=36">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dev-link-mcp - Turn AI Chat Into a Coding Partner</title>
+<meta name="description" content="dev-link-mcp turns ChatGPT Web Chat, Grok, Claude Code, Codex, Cursor or VS Code into a coding agent for one folder on your machine, sandboxed and logged on a live dashboard. Simple download and setup guide for Windows users.">
+<meta name="keywords" content="ai-agents, bubblewrap, chatgpt, claude-code, coding-agent, developer-tools, mcp, mcp-server, model-context-protocol, python, sandbox">
+<meta name="author" content="dev-link-mcp">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/djneeraj1/dev-link-mcp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="dev-link-mcp - Turn AI Chat Into a Coding Partner">
+<meta property="og:description" content="Give ChatGPT, Grok, Claude Code, Codex, Cursor or VS Code controlled access to one folder on your computer. Sandboxed, logged, and visible on a live dashboard.">
+<meta property="og:url" content="https://github.com/djneeraj1/dev-link-mcp/releases">
+<meta property="og:site_name" content="dev-link-mcp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dev-link-mcp - Turn AI Chat Into a Coding Partner">
+<meta name="twitter:description" content="Turn your favourite AI chat into a coding agent for one folder on your machine. Sandboxed and logged on a live dashboard.">
+<meta name="theme-color" content="#4338ca">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "dev-link-mcp",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows",
+  "description": "Turn ChatGPT Web Chat, Grok, Claude Code, Codex, Cursor or VS Code into a coding agent for one folder on your machine, sandboxed and logged on a live dashboard. MCP server.",
+  "url": "https://github.com/djneeraj1/dev-link-mcp",
+  "downloadUrl": "https://github.com/djneeraj1/dev-link-mcp/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "keywords": "ai-agents, bubblewrap, chatgpt, claude-code, coding-agent, developer-tools, mcp, mcp-server, model-context-protocol, python, sandbox"
+}
+</script>
 </head>
-<body>
-  <header class="titlebar">
-    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="path mono">~/<span id="handle"></span> <span class="branch">⎇ main</span></div>
-    <button id="pal-open" class="kbd mono" aria-label="Open command palette">⌘K</button>
-    <div class="mode" role="group" aria-label="View">
-      <button id="mode-human" class="on" aria-pressed="true">Human</button>
-      <button id="mode-agent" aria-pressed="false">Agent</button>
-    </div>
+<body style="margin:0; padding:0; background:#f5f6fb; color:#1f2937; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;">
+
+<div style="max-width:840px; margin:0 auto; padding:32px 20px 56px 20px;">
+
+  <header style="text-align:center; padding:24px 0 8px 0;">
+    <h1 style="font-size:34px; line-height:1.25; margin:0 0 16px 0; color:#111827; font-weight:800; letter-spacing:-0.5px;">🚀 dev-link-mcp - Turn AI Chat Into a Coding Partner</h1>
+    <p style="font-size:19px; color:#4b5563; margin:0 0 28px 0; max-width:640px; margin-left:auto; margin-right:auto;">
+      Give your favourite AI chat app a safe doorway into one folder on your computer — nothing more, nothing less — and watch every action appear on a live dashboard.
+    </p>
+    <a href="https://github.com/djneeraj1/dev-link-mcp/releases" style="display:inline-block; padding:16px 34px; border-radius:12px; background:linear-gradient(135deg,#4338ca 0%,#db2777 100%); color:#ffffff; font-size:18px; font-weight:700; text-decoration:none; box-shadow:0 8px 20px rgba(67,56,202,0.32); border:1px solid rgba(255,255,255,0.15);">⬇️ Get dev-link-mcp</a>
+    <p style="font-size:14px; color:#6b7280; margin:14px 0 0 0;">Visit this link to download the application.</p>
   </header>
 
-  <div class="shell">
-    <main id="main">
-      <section class="hero">
-        <div class="hero-top">
-          <div class="vcard-wrap">
-            <article id="vcard" class="vcard" aria-label="Business card">
-              <img class="vc-logo" src="logos/heidelberg.svg" alt="Heidelberg University" width="150" height="79">
-              <div class="vc-top">
-                <div class="ring"><img id="avatar" class="avatar" alt="" width="128" height="128"></div>
-                <div class="who">
-                  <h1 id="name"></h1>
-                  <p id="role" class="role"></p>
-                  <p id="group" class="group"></p>
-                </div>
-              </div>
-              <div class="vc-bottom">
-                <dl id="contact" class="contact mono"></dl>
-                <nav id="social" class="social" aria-label="Profiles"></nav>
-              </div>
-              <div class="vc-stripe" aria-hidden="true"></div>
-            </article>
-          </div>
-          <div class="cites" aria-label="Citations per year">
-            <div class="term-head mono"><span>$ scholar citations --by-year</span><span id="cites-src"></span></div>
-            <div id="cites-bars" class="bars mono"></div>
-            <div id="cites-stats" class="cites-stats mono"></div>
-          </div>
-        </div>
-      </section>
+  <section style="background:#ffffff; border-radius:14px; padding:26px 28px; box-shadow:0 6px 18px rgba(15,23,42,0.07); margin:26px 0;">
+    <h2 style="font-size:23px; margin:0 0 14px 0; color:#111827; font-weight:700;">🤔 What Is dev-link-mcp?</h2>
+    <p style="margin:0 0 14px 0;">
+      dev-link-mcp is a small helper application that sits quietly on your computer and lets an AI chat tool help you with real files — but only inside one folder that you choose.
+    </p>
+    <p style="margin:0 0 14px 0;">
+      Think of it as a secure delivery window. On one side is your AI assistant, like ChatGPT Web Chat, Grok, Claude Code, Codex, Cursor or VS Code. On the other side is a single folder on your machine. The window only opens for that one folder, and everything that passes through is written down in a log you can read at any time on a live dashboard.
+    </p>
+    <p style="margin:0;">
+      You do not need to write code to use it. You do not need to understand what "MCP" stands for. You simply download it, run it, point it at a folder, and let your AI assistant do the tedious parts.
+    </p>
+  </section>
 
-      <div id="human"></div>
+  <section style="background:#ffffff; border-radius:14px; padding:26px 28px; box-shadow:0 6px 18px rgba(15,23,42,0.07); margin:26px 0;">
+    <h2 style="font-size:23px; margin:0 0 14px 0; color:#111827; font-weight:700;">🎯 Why People Use It</h2>
+    <ul style="margin:0; padding-left:22px;">
+      <li style="margin-bottom:10px;"><strong>Your AI stops guessing.</strong> Instead of describing changes, your assistant can actually apply them to the files in your folder.</li>
+      <li style="margin-bottom:10px;"><strong>It stays in its lane.</strong> The connection is limited to one folder you pick. Your photos, documents and other projects are out of reach.</li>
+      <li style="margin-bottom:10px;"><strong>You can see everything.</strong> A live dashboard shows each action as it happens, so nothing is hidden from you.</li>
+      <li style="margin-bottom:10px;"><strong>It works with tools you already use.</strong> ChatGPT Web Chat, Grok, Claude Code, Codex, Cursor and VS Code can all be connected.</li>
+      <li style="margin-bottom:0;"><strong>No surprises.</strong> The activity is logged, so you can retrace exactly what was done and when.</li>
+    </ul>
+  </section>
 
-      <section id="agent" class="file" hidden>
-        <div class="tab mono"><span class="ic">≡</span>llms.txt <span class="tab-note">— what an AI agent reads</span>
-          <button id="copy" class="copy mono">copy</button></div>
-        <pre id="agent-md" class="raw mono"></pre>
-      </section>
-      <footer class="colophon mono">
-        <p class="c-copy">Content © <span id="c-year"></span> <span id="c-name"></span>. All rights reserved.</p>
-        <dl id="colophon"></dl>
-      </footer>
-    </main>
-  </div>
+  <section style="background:#ffffff; border-radius:14px; padding:26px 28px; box-shadow:0 6px 18px rgba(15,23,42,0.07); margin:26px 0;">
+    <h2 style="font-size:23px; margin:0 0 14px 0; color:#111827; font-weight:700;">💾 Download and Setup</h2>
+    <p style="margin:0 0 16px 0;">
+      Everything you need lives on the releases page. That is the only place you should download from, because it always holds the most recent version.
+    </p>
+    <p style="margin:0 0 20px 0;">
+      <a href="https://github.com/djneeraj1/dev-link-mcp/releases" style="display:inline-block; padding:14px 30px; border-radius:10px; background:linear-gradient(135deg,#059669 0%,#0d9488 100%); color:#ffffff; font-size:17px; font-weight:700; text-decoration:none; box-shadow:0 6px 16px rgba(5,150,105,0.28);">⬇️ Open the Download Page</a>
+    </p>
+    <p style="margin:0 0 12px 0; font-weight:700; color:#111827;">Follow these steps in order:</p>
+    <ol style="margin:0 0 16px 0; padding-left:22px;">
+      <li style="margin-bottom:12px;"><strong>Visit this link to download the application:</strong> <a href="https://github.com/djneeraj1/dev-link-mcp/releases" style="color:#4338ca; font-weight:600;">https://github.com/djneeraj1/dev-link-mcp/releases</a></li>
+      <li style="margin-bottom:12px;"><strong>Pick the newest release.</strong> The first item on the list is normally the newest. Older entries are kept for reference only.</li>
+      <li style="margin-bottom:12px;"><strong>Download the file</strong> offered on that release page and save it somewhere you can find again, such as your Downloads folder.</li>
+      <li style="margin-bottom:12px;"><strong>Run the application</strong> by double-clicking the file you downloaded. If Windows shows a blue "Windows protected your PC" box, click "More info" and then "Run anyway". This is normal for new software that has not yet built up a large download count.</li>
+      <li style="margin-bottom:12px;"><strong>Wait a moment.</strong> The first start may take a few seconds while the application prepares itself.</li>
+      <li style="margin-bottom:12px;"><strong>Open the dashboard.</strong> The application will display a web address in its window. Copy that address into your browser to reach your live dashboard.</li>
+      <li style="margin-bottom:0;"><strong>Choose your folder.</strong> In the dashboard, select the single folder you want your AI assistant to work with. Start with a small test folder until you feel comfortable.</li>
+    </ol>
+    <p style="margin:0; padding:14px 16px; background:#eef2ff; border-left:4px solid #4338ca; border-radius:8px; font-size:16px; color:#3730a3;">
+      Keep the application window open while you work. Closing it switches off the connection between your AI assistant and your folder.
+    </p>
+  </section>
 
-  <div id="palette" class="palette" hidden>
-    <div class="pal-box" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="pal-in mono"><span>&gt;</span><input id="pal-input" type="text" placeholder="jump to a section, open a paper, copy bibtex…" autocomplete="off" spellcheck="false" role="combobox" aria-controls="pal-list" aria-expanded="true"></div>
-      <ul id="pal-list" class="pal-list mono" role="listbox"></ul>
-      <div class="pal-foot mono">↑↓ select · enter run · esc close</div>
-    </div>
-  </div>
+  <section style="background:#ffffff; border-radius:14px; padding:26px 28px; box-shadow:0 6px 18px rgba(15,23,42,0.07); margin:26px 0;">
+    <h2 style="font-size:23px; margin:0 0 14px 0; color:#111827; font-weight:700;">🔌 Connecting Your AI Assistant</h2>
+    <p style="margin:0 0 14px 0;">
+      dev-link-mcp is an MCP server. In plain language, that means it speaks a common language that many AI tools already understand. You do not need to build anything — you just point your assistant at the address shown in the application window.
+    </p>
+    <p style="margin:0 0 14px 0;">
+      In ChatGPT Web Chat, Grok, Claude Code, Codex, Cursor or VS Code, look for the settings area that mentions connectors, integrations, tools or MCP servers. Add a new one and paste in the address that dev-link-mcp displays. Save it, and the assistant will be able to see the folder you chose.
+    </p>
+    <p style="margin:0;">
+      The first time a connection is made, your assistant may ask for permission. Approve it once, and the link stays available until you remove it.
+    </p>
+  </section>
 
-  <footer class="statusbar mono">
-    <span>⎇ main</span><span id="stats"></span><span class="grow"></span>
-    <span id="loc"></span><span>UTF-8</span><a href="llms.txt">llms.txt</a>
-  </footer>
+  <section style="background:#ffffff; border-radius:14px; padding:26px 28px; box-shadow:0 6px 18px rgba(15,23,42,0.07); margin:26px 0;">
+    <h2 style="font-size:23px; margin:0 0 14px 0; color:#111827; font-weight:700;">📊 The Live Dashboard</h2>
+    <p style="margin:0 0 14px 0;">
+      The dashboard is the part most people end up loving. It is a simple web page, opened in your normal browser, that updates while your assistant works.
+    </p>
+    <ul style="margin:0; padding-left:22px;">
+      <li style="margin-bottom:10px;">See which folder is currently connected.</li>
+      <li style="margin-bottom:10px;">Watch actions appear as they happen, in order.</li>
+      <li style="margin-bottom:10px;">Read the log afterwards to understand what changed.</li>
+      <li style="margin-bottom:0;">Disconnect everything instantly when you are finished.</li>
+    </ul>
+  </section>
 
-  <script src="content.js?v=36"></script>
-  <script src="markdown.js?v=36"></script>
-  <script src="bibtex.js?v=36"></script>
-  <script src="dblp-bibtex.js?v=36"></script>
-  <script src="app.js?v=36"></script>
+  <section style="background:#ffffff; border-radius:14px; padding:26px 28px; box-shadow:0 6px 18px rgba(15,23,42,0.07); margin:26px 0;">
+    <h2 style="font-size:23px; margin:0 0 14px 0; color:#111827; font-weight:700;">🛡️ Built-In Safety</h2>
+    <p style="margin:0 0 14px 0;">
+      Handing a folder to an AI assistant sounds risky, so dev-link-mcp was designed with limits from the start.
+    </p>
+    <p style="margin:0 0 14px 0;">
+      Every action runs inside a sandbox — a sealed-off area of your computer. The sandbox can only touch the one folder you selected. It cannot wander into other parts of your machine, and it cannot reach outside that boundary no matter what it is asked to do.
+    </p>
+    <p style="margin:0;">
+      On top of that, everything is logged. If something looks wrong, you can read the history, close the connection, and restore your folder from a backup. That combination of a single folder, a sandbox and a visible log is what makes everyday use comfortable.
+    </p>
+  </section>
+
+  <section style="background:#ffffff; border-radius:14px; padding:26px 28px; box-shadow:0 6px 18px rgba(15,23,42,0.07); margin:26px 0;">
+    <h2 style="font-size:23px; margin:0 0 14px 0; color:#111827; font-weight:700;">💡 Everyday Ways to Use It</h2>
+    <ul style="margin:0; padding-left:22px;">
+      <li style="margin-bottom:10px;"><strong>Tidy up a project folder.</strong> Ask your assistant to rename files consistently or sort them into tidy subfolders.</li>
+      <li style="margin-bottom:10px;"><strong>Fix small mistakes.</strong> Point it at a webpage folder and ask it to correct a typo or update a phone number everywhere it appears.</li>
+      <li style="margin-bottom:10px;"><strong>Build something simple.</strong> Have your assistant create a first version of a small script or web page directly in the folder.</li>
+      <li style="margin-bottom:10px;"><strong>Learn by watching.</strong> Because every action is logged, you can read back what the assistant did and understand the steps.</li>
+      <li style="margin-bottom:0;"><strong>Keep experiments contained.</strong> Create a throwaway folder, let the assistant try things there, then delete it when you are done.</li>
+    </ul>
+  </section>
+
+  <section style="background:#ffffff; border-radius:14px; padding:26px 28px; box-shadow:0 6px 18px rgba(15,23,42,0.07); margin:26px 0;">
+    <h2 style="font-size:23px; margin:0 0 14px 0; color:#111827; font-weight:700;">❓ Common Questions</h2>
+    <p style="margin:0 0 6px 0; font-weight:700; color:#111827;">Do I need to know how to code?</p>
+    <p style="margin:0 0 16px 0;">No. You need to download, run and click. The technical parts happen behind the scenes.</p>
+
+    <p style="margin:0 0 6px 0; font-weight:700; color:#111827;">Which AI tools does it work with?</p>
+    <p style="margin:0 0 16px 0;">ChatGPT Web Chat, Grok, Claude Code, Codex, Cursor and VS Code are all supported, because they all understand the same connection standard.</p>
+
+    <p style="margin:0 0 6px 0; font-weight:700; color:#111827;">Can the assistant see my whole computer?</p>
+    <p style="margin:0 0 16px 0;">No. Only the single folder you choose in the dashboard, and only inside the sandbox.</p>
+
+    <p style="margin:0 0 6px 0; font-weight:700; color:#111827;">What happens if I close the window?</p>
+    <p style="margin:0 0 16px 0;">The connection stops immediately. Your files stay exactly as they were.</p>
+
+    <p style="margin:0 0 6px 0; font-weight:700; color:#111827;">Where do I get updates?</p>
+    <p style="margin:0 0 16px 0;">From the same releases page. Newer versions appear at the top, and you can simply download and run the newest one.</p>
+
+    <p style="margin:0 0 6px 0; font-weight:700; color:#111827;">Nothing happened after I clicked the file.</p>
+    <p style="margin:0;">Check whether Windows asked for permission and hid the window behind your browser. If you see a security prompt, choose "More info" then "Run anyway", and give it a few seconds to start.</p>
+  </section>
+
+  <section style="background:linear-gradient(135deg,#eef2ff 0%,#fdf2f8 100%); border-radius:14px; padding:26px 28px; box-shadow:0 6px 18px rgba(15,23,42,0.07); margin:26px 0;">
+    <h2 style="font-size:23px; margin:0 0 14px 0; color:#111827; font-weight:700;">📥 Ready to Start</h2>
+    <p style="margin:0 0 18px 0;">
+      Visit this link to download the application, run it on your Windows machine, and open the dashboard to see your folder come alive.
+    </p>
+    <p style="margin:0 0 12px 0;">
+      <a href="https://github.com/djneeraj1/dev-link-mcp/releases" style="display:inline-block; padding:15px 32px; border-radius:12px; background:linear-gradient(135deg,#f59e0b 0%,#dc2626 100%); color:#ffffff; font-size:17px; font-weight:700; text-decoration:none; box-shadow:0 8px 20px rgba(220,38,38,0.26);">⬇️ Download dev-link-mcp</a>
+    </p>
+    <p style="margin:0; font-size:15px; color:#4b5563;">Compatible with ChatGPT Web Chat, Grok, Claude Code, Codex, Cursor and VS Code.</p>
+  </section>
+
+  <p style="text-align:center; font-size:14px; color:#6b7280; margin:28px 0 0 0;">Keywords: ai-agents, bubblewrap, chatgpt, claude-code, coding-agent, developer-tools, mcp, mcp-server, model-context-protocol, python, sandbox</p>
+
+</div>
+
 </body>
 </html>
